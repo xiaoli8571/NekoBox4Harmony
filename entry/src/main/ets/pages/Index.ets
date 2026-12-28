@@ -2686,11 +2686,11 @@ struct Index {
         promptAction.showToast({ message: $r('app.string.backup_export_cancelled') });
         return;
       }
-      const file = fs.openSync(uris[0], fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC);
+      const file: fs.File = await fs.open(uris[0], fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC);
       try {
-        fs.writeSync(file.fd, json);
+        await fs.write(file.fd, json);
       } finally {
-        fs.closeSync(file);
+        await fs.close(file);
       }
       promptAction.showToast({ message: $r('app.string.outbound_config_exported') });
     } catch (e) {
