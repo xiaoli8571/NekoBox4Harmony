@@ -117,11 +117,11 @@ export struct LogPanel {
       if (uris.length === 0) {
         return;
       }
-      const file = fs.openSync(uris[0], fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+      const file: fs.File = await fs.open(uris[0], fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
       try {
-        fs.writeSync(file.fd, content);
+        await fs.write(file.fd, content);
       } finally {
-        fs.closeSync(file);
+        await fs.close(file);
       }
       promptAction.showToast({ message: $r('app.string.log_exported') });
     } catch (e) {
